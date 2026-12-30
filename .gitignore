@@ -18,3 +18,4 @@ deploy/demo/www/
 deploy/demo/data/
 !deploy/demo/README.md
 !deploy/demo/*.bat
+/backend/src/HomeworkTutor.Api/appsettings.Development.json
