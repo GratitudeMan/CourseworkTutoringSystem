@@ -19,3 +19,23 @@ deploy/demo/data/
 !deploy/demo/README.md
 !deploy/demo/*.bat
 /backend/src/HomeworkTutor.Api/appsettings.Development.json
+
+# ---- 仓库瘦身：构建产物 / 本地数据 / 视频素材（保留在本地磁盘，不入库） ----
+deploy/releases/
+backend/_build_check/
+backend/_build_check2/
+backend/*.log
+deploy/demo/*.log
+backend/test-data/
+test-data/
+docs/短视频/
+docs/视频号/
+*.dll
+*.pdb
+*.so
+*.dylib
+*.zip
+*.wav
+*.mp3
+*.mp4
+docs/公众号/**/*.docx
