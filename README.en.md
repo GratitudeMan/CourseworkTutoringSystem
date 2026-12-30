@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/screens.png" alt="AI Homework Tutor" width="100%" />
+  <img src="assets/screens.png" alt="AI Homework Tutor" width="100%" />
 </div>
 
 <h1 align="center">Coursework Tutoring System · AI Homework Tutor</h1>
@@ -89,7 +89,7 @@ npm run dev:h5            # browser, proxied to :5178
 npm run dev:mp-weixin     # then open frontend/dist/dev/mp-weixin in WeChat DevTools
 ```
 
-See the Chinese [README.md](README.md) and [docs/](docs/) (mainly Chinese; `docs/API.md`, `docs/功能说明.md` describe the implemented feature set and API).
+This repository contains the frontend and backend source code only (database scripts included); design docs, prototypes, deployment scripts and test data are not published. See the Chinese [README.md](README.md) for the full feature overview.
 
 ## Contributing
 

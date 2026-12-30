@@ -4,7 +4,7 @@
  */
 export const OFFICIAL_ACCOUNT = {
   /** 公众号原始 ID，如 gh_xxxx；空则完全依赖后端 status 接口 */
-  originalId: 'gh_000000000000',
+  originalId: '',
   /** 本地静态二维码（后端未返回 QrCodeUrl 时使用） */
   qrCodeFallback: '/static/oa-qrcode.png',
 }

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/assets/screens.png" alt="课业助手 · AI 课业辅导系统" width="100%" />
+  <img src="assets/screens.png" alt="课业助手 · AI 课业辅导系统" width="100%" />
 </div>
 
 <h1 align="center">课业助手 · AI 课业辅导系统</h1>
@@ -108,7 +108,7 @@ flowchart TB
 
 - **双引擎、双队列、互不回退**：提交作业时一次性判定走「平台引擎」还是「个人大模型引擎」，各自独立的 Worker、额度与限流（在途并发 + 每分钟速率），失败退回当日次数，避免个人 Key 失效时打爆平台配额。
 - **判题是"脏活"，所以做了分工**：视觉模型只负责它擅长的——看图切题、誊写作答、判对错、写讲解；错因归类、变式生成、相似题检索由规则与向量检索补齐，而不是指望一个 Prompt 解决所有问题。
-- **向量检索是"加速器"不是"裁判"**：分析前检索相似题，高/中相似时只缩短输出要求，**仍完整调用大模型判题**；相似题与历史解析只做辅助，不替代作答判定（设计取舍见 `docs/公众号/08-向量检索取舍`）。
+- **向量检索是"加速器"不是"裁判"**：分析前检索相似题，高/中相似时只缩短输出要求，**仍完整调用大模型判题**；相似题与历史解析只做辅助，不替代作答判定。
 - **判不准就交给家长**：证明题 / 开放题这类模型没把握的题标记「待确认」，由家长点"我判对了 / 我判错了"人工确认，结果回流错题本。
 - **成本与配额可算账**：平台额度每日每孩子 3 次，失败不计次、删除不返还；个人模型不限次；所有调用落 `LlmUsageLogs`。
 - **一套前端五个端**：uni-app（Vue 3 + TypeScript + Vite）一套代码编译到微信小程序 / H5 / App / 鸿蒙，KaTeX 渲染数学公式。
@@ -187,21 +187,13 @@ npm run dev:mp-weixin     # 编译小程序，用微信开发者工具打开 fro
 
 小程序真机调试：在微信开发者工具勾选「不校验合法域名」，并把 `src/config.ts` 的接口地址改为本机局域网 IP。
 
-### 本地演示发布
-
-演示环境与开发端口分离（开发 5178 / 演示 8080），一键脚本：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\publish-demo.ps1 -Start
-```
-
 ---
 
 ## 📁 项目结构
 
 ```text
 .
-├── backend/
+├── backend/                               # .NET 9 后端
 │   ├── src/
 │   │   ├── HomeworkTutor.Api/             # Web API（Controllers / 中间件 / Swagger）
 │   │   ├── HomeworkTutor.Application/     # 应用服务、用例编排
@@ -210,41 +202,25 @@ powershell -ExecutionPolicy Bypass -File .\scripts\publish-demo.ps1 -Start
 │   │   └── HomeworkTutor.Worker/          # 后台 Worker（双分析引擎 / 变式预生成 / 索引）
 │   ├── database/                          # SQL Server 初始化与迁移脚本（按编号执行）
 │   ├── docker-compose.yml                 # 可选依赖（Qdrant）
+│   ├── NuGet.config
 │   └── HomeworkTutor.sln
 ├── frontend/                              # uni-app（Vue3 + TS）小程序 / H5 / App / 鸿蒙
-│   └── src/pages/                         # 首页、上传、进度、结果、详情、错题本、训练、AI 老师、家长...
-├── design/prototype/                      # 高保真 HTML 原型（13 屏，可直接浏览器打开）
-├── docs/                                  # 需求、API、测试报告、部署与架构连载文章
-├── deploy/demo/                           # 独立演示部署目录
-├── scripts/                               # 演示发布、用量查询等运维脚本
-├── 用户手册/                              # 产品说明书 / 操作 SOP / 用户手册
-└── docs/assets/                           # README 宣传图
+│   ├── src/                               # 页面、组件、API、配置
+│   ├── scripts/                           # 构建辅助脚本
+│   ├── package.json · vite.config.ts · tsconfig.json
+│   └── index.html
+└── assets/                                # README 展示图
 ```
 
----
-
-## 📚 文档导航
-
-| 文档 | 内容 |
-| --- | --- |
-| [docs/功能说明.md](docs/功能说明.md) | 当前代码已实现能力全景 |
-| [docs/REQUIREMENTS_v1.md](docs/REQUIREMENTS_v1.md) | 需求规格 |
-| [docs/API.md](docs/API.md) | API 清单 |
-| [docs/PROJECT_TEST_REPORT.md](docs/PROJECT_TEST_REPORT.md) | 测试报告 |
-| [docs/DEMO_DEPLOY.md](docs/DEMO_DEPLOY.md) · [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) | 部署与发布清单 |
-| [docs/个人模型设计方案.md](docs/个人模型设计方案.md) | BYOK 个人大模型方案 |
-| [docs/架构扩容方案-面向用户.md](docs/架构扩容方案-面向用户.md) | 从单机演示到水平扩容的路线 |
-| [docs/可优化项.md](docs/可优化项.md) | 暂缓项与决策记录（如高相似题复用解析、VLM 私有化） |
-| [用户手册/](用户手册/) | 面向家长的产品功能说明书与操作 SOP |
-| [docs/公众号/](docs/公众号/) | **架构连载**：技术选型 → 功能设计 → 架构设计 → 双引擎与额度 → Redis 可选 → 判作业的脏活 → 缩短耗时 → 向量检索取舍 → 上线复盘 |
+> 本仓库仅包含前端与后端源码（含数据库脚本与构建配置）；设计文档、原型、部署脚本、测试数据与内部资料不在仓库中。
 
 ---
 
 ## 🗺 Roadmap
 
-- [ ] 真实的视觉大模型私有化方案（Qwen2.5-VL 等，OpenAI 兼容接口接入）——见 `docs/可优化项.md` OPT-002
-- [ ] 高分相似题「只誊写判对错 + 复用解析」灰度验证——OPT-001
-- [ ] 生产化：Redis + 对象存储 + 可观测性、Worker 水平扩展、API 多实例——OPT-003
+- [ ] 真实的视觉大模型私有化方案（Qwen2.5-VL 等，OpenAI 兼容接口接入）
+- [ ] 高分相似题「只誊写判对错 + 复用解析」灰度验证
+- [ ] 生产化：Redis + 对象存储 + 可观测性、Worker 水平扩展、API 多实例
 - [ ] 家长周报推送（微信订阅消息 / 公众号模板消息）
 - [ ] 多孩子档案与更多学科深度内容
 

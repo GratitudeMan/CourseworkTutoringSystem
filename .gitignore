@@ -42,3 +42,20 @@ docs/公众号/**/*.docx
 
 # 推广物料（本地使用，不入库）
 推广物料/
+
+# 构建产物与临时文件（脱敏后不再入库）
+deploy/demo/mp-weixin/
+_extract_q.py
+~$*
+*.docx
+
+# 仅源码入库：以下本地目录不提交
+.cursor/
+docs/
+design/
+deploy/
+scripts/
+用户手册/
+start-demo.bat
+restore_login_utf8.py
+backend/*.log*
