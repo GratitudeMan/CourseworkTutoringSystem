@@ -1,0 +1,208 @@
+{
+  "pages": [
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/phone",
+      "style": {
+        "navigationBarTitleText": "手机号登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/email",
+      "style": {
+        "navigationBarTitleText": "邮箱登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/password",
+      "style": {
+        "navigationBarTitleText": "账号密码登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/login/wechat",
+      "style": {
+        "navigationBarTitleText": "微信授权",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/bind-phone/index",
+      "style": {
+        "navigationBarTitleText": "绑定手机号",
+        "navigationBarBackgroundColor": "#2563eb",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/set-password/index",
+      "style": {
+        "navigationBarTitleText": "设置登录密码",
+        "navigationBarBackgroundColor": "#2563eb",
+        "navigationBarTextStyle": "white"
+      }
+    },
+    {
+      "path": "pages/official-account/guide",
+      "style": {
+        "navigationBarTitleText": "关注公众号",
+        "navigationBarBackgroundColor": "#f3f7f9",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f3f7f9"
+      }
+    },
+    {
+      "path": "pages/home/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "首页",
+        "backgroundColor": "#f5f7fb"
+      }
+    },
+    {
+      "path": "pages/apps/index",
+      "style": {
+        "navigationBarTitleText": "应用",
+        "navigationBarBackgroundColor": "#f5f7fb",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f5f7fb"
+      }
+    },
+    {
+      "path": "pages/mine/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的",
+        "backgroundColor": "#f5f7fb"
+      }
+    },
+    {
+      "path": "pages/onboarding/index",
+      "style": { "navigationBarTitleText": "孩子档案" }
+    },
+    {
+      "path": "pages/progress/index",
+      "style": { "navigationBarTitleText": "分析中" }
+    },
+    {
+      "path": "pages/result/index",
+      "style": { "navigationBarTitleText": "分析结果" }
+    },
+    {
+      "path": "pages/question/detail",
+      "style": { "navigationBarTitleText": "题目详情" }
+    },
+    {
+      "path": "pages/wrong-book/list",
+      "style": { "navigationBarTitleText": "错题本" }
+    },
+    {
+      "path": "pages/wrong-book/detail",
+      "style": { "navigationBarTitleText": "错题详情" }
+    },
+    {
+      "path": "pages/history/index",
+      "style": { "navigationBarTitleText": "作业历史" }
+    },
+    {
+      "path": "pages/training/list",
+      "style": { "navigationBarTitleText": "训练记录" }
+    },
+    {
+      "path": "pages/training/index",
+      "style": { "navigationBarTitleText": "靶向训练" }
+    },
+    {
+      "path": "pages/training/result",
+      "style": { "navigationBarTitleText": "训练结果" }
+    },
+    {
+      "path": "pages/chat/index",
+      "style": { "navigationBarTitleText": "AI 老师" }
+    },
+    {
+      "path": "pages/parent/index",
+      "style": { "navigationBarTitleText": "学情" }
+    },
+    {
+      "path": "pages/parent/activities",
+      "style": { "navigationBarTitleText": "全部动态" }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": { "navigationBarTitleText": "设置" }
+    },
+    {
+      "path": "pages/settings/llm",
+      "style": { "navigationBarTitleText": "AI 模型设置" }
+    },
+    {
+      "path": "pages/legal/user-agreement",
+      "style": { "navigationBarTitleText": "用户协议" }
+    },
+    {
+      "path": "pages/legal/privacy",
+      "style": { "navigationBarTitleText": "隐私政策" }
+    },
+    {
+      "path": "pages/legal/disclaimer",
+      "style": { "navigationBarTitleText": "免责声明" }
+    },
+    {
+      "path": "pages/help/index",
+      "style": {
+        "navigationBarTitleText": "使用帮助",
+        "navigationBarBackgroundColor": "#f8fafc",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#f8fafc"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "课业助手",
+    "navigationBarBackgroundColor": "#2563eb",
+    "backgroundColor": "#f8fafc"
+  },
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/apps/index",
+        "text": "应用",
+        "iconPath": "static/tab/apps.png",
+        "selectedIconPath": "static/tab/apps-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "static/tab/mine.png",
+        "selectedIconPath": "static/tab/mine-active.png"
+      }
+    ]
+  },
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^MathText$": "@/components/MathText.vue"
+    }
+  }
+}

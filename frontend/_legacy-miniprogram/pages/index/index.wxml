@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="hero">
+    <text class="title">拍作业，AI 帮诊断</text>
+    <text class="subtitle">五年级数学 · 自用 MVP</text>
+  </view>
+  <button type="primary" bindtap="goUpload">拍作业</button>
+</view>

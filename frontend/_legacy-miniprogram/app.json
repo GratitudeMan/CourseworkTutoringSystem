@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/onboarding/index",
+    "pages/homework/upload",
+    "pages/homework/progress",
+    "pages/homework/result",
+    "pages/homework/detail",
+    "pages/chat/index",
+    "pages/training/index",
+    "pages/wrong-book/list",
+    "pages/wrong-book/detail",
+    "pages/parent/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "课业助手",
+    "navigationBarBackgroundColor": "#2563eb",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f8fafc"
+  },
+  "tabBar": {
+    "color": "#64748b",
+    "selectedColor": "#2563eb",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/wrong-book/list",
+        "text": "错题本"
+      },
+      {
+        "pagePath": "pages/parent/index",
+        "text": "家长"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,20 @@
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json
+appsettings.Local.json
+**/secrets.json
+frontend/node_modules/
+frontend/dist/
+frontend/unpackage/
+frontend/.hbuilderx/
+**/appsettings.json.bak
+
+# 演示独立发布产物（保留 README / bat）
+deploy/demo/api/
+deploy/demo/worker/
+deploy/demo/www/
+deploy/demo/data/
+!deploy/demo/README.md
+!deploy/demo/*.bat

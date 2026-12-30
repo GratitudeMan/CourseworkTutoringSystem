@@ -1,0 +1,49 @@
+@host = http://localhost:5178
+
+### 0. Swagger 测试页（浏览器打开）
+# http://localhost:5178/swagger
+
+### 1. 查看 OpenAPI JSON
+# GET {{host}}/openapi/v1.json
+# GET {{host}}/swagger/v1/swagger.json
+
+### 2. 上传作业图片（本地存储，返回 ossKey）
+# Swagger: POST /api/v1/homeworks/upload，选择 file 字段上传图片
+# POST {{host}}/api/v1/homeworks/upload
+# Content-Type: multipart/form-data; boundary=----cursor
+#
+# ------cursor
+# Content-Disposition: form-data; name="file"; filename="page1.jpg"
+# Content-Type: image/jpeg
+#
+# < ./test-data/homework/sample/page1.jpg
+# ------cursor--
+
+### 3. 提交作业（创建分析任务，ossKey 用上一步返回的值）
+# 请用 VS Code/Cursor 的 Send Request 发送，确保 UTF-8
+# PowerShell 发送中文需指定 UTF-8，见 README
+POST {{host}}/api/v1/homeworks
+Content-Type: application/json; charset=utf-8
+
+{
+  "sourceType": 1,
+  "title": "数学练习册 P12",
+  "images": [
+    { "ossKey": "homework/test/page1.jpg", "sortOrder": 1 },
+    { "ossKey": "homework/test/page2.jpg", "sortOrder": 2 }
+  ]
+}
+
+### 3. 查询分析进度（把 taskId 换成上一步返回的值）
+GET {{host}}/api/v1/homeworks/tasks/1
+
+### 4. 查看作业详情（把 id 换成 homeworkId，分析完成后应有 5 道题）
+GET {{host}}/api/v1/homeworks/1
+
+### 5. 再次查询（Worker 处理完成后 status=done, progress=100）
+GET {{host}}/api/v1/homeworks/tasks/1
+
+###
+# 以下接口依赖 Qdrant，Docker 未启动时会失败，可暂时跳过
+# POST {{host}}/api/v1/admin/vector/index
+# GET {{host}}/api/v1/admin/vector/search?q=分数加法&grade=5&docType=1
